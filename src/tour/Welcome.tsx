@@ -12,7 +12,7 @@ export default function Welcome() {
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <motion.div
         initial={reduce ? false : { opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="pattern relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gold/50 bg-gradient-to-b from-emerald-deep to-night p-7 text-center shadow-[0_0_80px_rgba(212,175,55,.25)]"
+        className="pattern relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gold/50 bg-night p-7 text-center shadow-[0_0_80px_rgba(212,175,55,.25)]"
       >
         <Stars />
         <button onClick={t.close} aria-label="تخطي" className="absolute left-4 top-4 z-10 rounded-full p-2 text-cream/60 hover:text-gold-light"><X size={20} /></button>
