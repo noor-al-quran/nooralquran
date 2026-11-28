@@ -1,9 +1,69 @@
-import { Link2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { animate, useInView } from 'framer-motion'
+import { BookOpen, Clock, GraduationCap, Link2 } from 'lucide-react'
 import { Reveal, Section, Phone } from './ui'
 import { PAGES, ROUTES, img } from '../data'
 
 const card = 'rounded-2xl border border-gold/15 bg-card p-6 transition hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_10px_40px_rgba(212,175,55,.12)]'
-const TOUR = ['01-home', '02-services', '03-mushaf-surahs', '06-adhkar-morning', '10-prayer-times', '11-qibla', '13-assistant', '15-asma-allah']
+const TOUR = ['01-home', '02-services', '03-mushaf-surahs', '20-khatma-planner', '21-hifz-mode', '06-adhkar-morning', '10-prayer-times', '23-adhan-voices', '11-qibla', '26-prayer-tracker', '13-assistant', '15-asma-allah']
+
+function Counter({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    if (!inView) return
+    const c = animate(0, to, { duration: 1.6, ease: 'easeOut', onUpdate: x => setV(Math.round(x)) })
+    return () => c.stop()
+  }, [inView, to])
+  return <span ref={ref}>{v}</span>
+}
+
+export function Stats() {
+  const items: { n?: number; t?: string; l: string }[] = [
+    { n: 114, l: 'سورة' }, { n: 8, l: 'قرّاء' }, { n: 7, l: 'كتب حديث' }, { n: 99, l: 'اسماً من أسماء الله' }, { t: 'دون إنترنت', l: 'قراءة واستماع' },
+  ]
+  return (
+    <section className="relative px-5 py-10">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {items.map(s => (
+          <Reveal key={s.l}>
+            <div className="rounded-2xl border border-gold/20 bg-card/80 p-5 text-center">
+              <div className="gold-text text-3xl font-extrabold">{s.n !== undefined ? <Counter to={s.n} /> : s.t}</div>
+              <div className="mt-1 text-sm text-cream/70">{s.l}</div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Definition() {
+  const pillars = [
+    { icon: BookOpen, t: 'اقرأ واستمع', items: ['القرآن الكريم: 114 سورة و30 جزءاً', 'تلاوات بأصوات ثمانية قرّاء، ودون إنترنت', 'بحث في الآيات، ومخطط ختمة، ووضع حفظ'] },
+    { icon: Clock, t: 'اذكر وصلِّ', items: ['أذكار الصباح والمساء والنوم بصوت وعدّاد', 'مواقيت الصلاة وأذان تختاره لكل صلاة', 'القبلة والمسبحة ومتابع الصلوات'] },
+    { icon: GraduationCap, t: 'تعلّم وتابع', items: ['موسوعة الحديث الشريف', 'أسماء الله الحسنى الـ99 بمعانيها', 'التقويم الهجري، والمساعد الإسلامي الذكي'] },
+  ]
+  return (
+    <Section kicker="تعريف بالتطبيق" title="ما هو نور القرآن؟" alt>
+      <Reveal className="mx-auto mb-12 max-w-3xl text-center text-lg leading-loose text-cream/80">
+        <p>نور القرآن تطبيق إسلامي عربي لأندرويد، مجاني وصدقة جارية. يجمع في مكان واحد ما يحتاجه المسلم في يومه: كتاب الله بالقراءة والتلاوة، والأذكار، والصلاة والأذان والقبلة، والحديث، وأدوات تعينك على الختمة والحفظ، بتصميم هادئ وبوضع ليلي مريح للعين.</p>
+      </Reveal>
+      <div className="grid gap-5 md:grid-cols-3">
+        {pillars.map((p, i) => (
+          <Reveal key={p.t} delay={i * 0.1}>
+            <div className={`${card} h-full`}>
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald text-gold-light"><p.icon size={24} /></div>
+              <h3 className="mb-3 text-xl font-bold text-gold-light">{p.t}</h3>
+              <ul className="space-y-2 text-cream/75">{p.items.map(x => <li key={x} className="flex gap-2"><span className="text-gold">✦</span><span>{x}</span></li>)}</ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
 
 export function Tour() {
   return (
