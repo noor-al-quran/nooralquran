@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { Stars } from '../components/ui'
@@ -7,6 +8,12 @@ import { useTour } from './TourContext'
 export default function Welcome() {
   const t = useTour()
   const reduce = useReducedMotion()
+  useEffect(() => {
+    if (!t.welcome) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') t.close() }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [t.welcome, t.close])
   if (!t.welcome) return null
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -15,7 +22,7 @@ export default function Welcome() {
         className="pattern relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gold/50 bg-night p-7 text-center shadow-[0_0_80px_rgba(212,175,55,.25)]"
       >
         <Stars />
-        <button onClick={t.close} aria-label="تخطي" className="absolute left-4 top-4 z-10 rounded-full p-2 text-cream/60 hover:text-gold-light"><X size={20} /></button>
+        <button onClick={t.close} aria-label="تخطي" className="absolute left-4 top-4 z-20 rounded-full p-2 text-cream/60 hover:text-gold-light"><X size={20} /></button>
         <div className="relative z-10">
           <img src={img('logo.jpg')} alt="شعار نور القرآن" width={88} height={88} className="mx-auto h-22 w-22 rounded-3xl border-2 border-gold/60 object-cover shadow-[0_0_40px_rgba(212,175,55,.3)]" style={{ height: 88, width: 88 }} />
           <h2 id="welcome-title" className="gold-text mt-4 text-3xl font-extrabold">مرحباً بك في نور القرآن</h2>

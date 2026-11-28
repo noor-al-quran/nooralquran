@@ -80,7 +80,7 @@ function CardView({ step, ...nav }: P) {
       <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
         className="pattern relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-gold/50 bg-card p-6 text-center shadow-[0_0_60px_rgba(212,175,55,.2)]">
         {done && <Stars />}
-        <button onClick={nav.onClose} aria-label="إغلاق" className="absolute left-4 top-4 z-10 rounded-full p-2 text-cream/60 hover:text-gold-light"><X size={20} /></button>
+        <button onClick={nav.onClose} aria-label="إغلاق" className="absolute left-4 top-4 z-20 rounded-full p-2 text-cream/60 hover:text-gold-light"><X size={20} /></button>
         <div className="relative z-10">
           {done && <img src={img('logo.jpg')} alt="شعار نور القرآن" width={80} height={80} className="mx-auto rounded-3xl border-2 border-gold/60 object-cover shadow-[0_0_50px_rgba(243,202,82,.5)]" style={{ width: 80, height: 80 }} />}
           {step.tag && <span className="mb-2 inline-block rounded-full border border-gold/40 px-3 py-0.5 text-xs text-gold-light">{step.tag}</span>}

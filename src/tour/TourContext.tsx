@@ -27,11 +27,21 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0)
   const [welcome, setWelcome] = useState(false)
 
-  // أول زيارة فقط: لم يُكمل الزائر الجولة ولم يتخطّها من قبل
+  // أول زيارة فقط: لم يُكمل الزائر الجولة ولم يتخطّها من قبل. وتنتظر نافذة الترحيب انتهاء مقدمة الدخول.
   useEffect(() => {
     if (getStatus() !== null) return
-    const t = window.setTimeout(() => setWelcome(true), 700)
-    return () => window.clearTimeout(t)
+    let introPending = false
+    try { introPending = window.sessionStorage.getItem('noor.intro.seen') === null } catch { /* لا شيء */ }
+    let t = 0
+    const show = (ms: number) => { t = window.setTimeout(() => setWelcome(true), ms) }
+    if (!introPending) {
+      show(700)
+      return () => window.clearTimeout(t)
+    }
+    const fallback = window.setTimeout(() => show(300), 6000)
+    const onDone = () => { window.clearTimeout(fallback); show(300) }
+    window.addEventListener('noor:intro-done', onDone, { once: true })
+    return () => { window.clearTimeout(t); window.clearTimeout(fallback); window.removeEventListener('noor:intro-done', onDone) }
   }, [])
 
   useEffect(() => {

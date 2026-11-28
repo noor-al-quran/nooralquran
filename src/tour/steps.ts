@@ -56,13 +56,18 @@ export const DOWNLOAD_STEPS: Step[] = [
 
 export const FEATURE_STEPS: Step[] = [
   { id: 'f1', kind: 'card', title: 'القرآن الكريم', text: '114 سورة و30 جزءاً، مع بحث وعلامات محفوظة ومتابعة للقراءة.', shot: 'shots/03-mushaf-surahs.jpg', link: '#/quran' },
-  { id: 'f2', kind: 'card', title: 'الأذكار اليومية', text: 'أذكار الصباح والمساء وبعد الصلاة والنوم، مع الاستماع وعدّاد التسبيح.', shot: 'shots/06-adhkar-morning.jpg', link: '#/adhkar' },
-  { id: 'f3', kind: 'card', title: 'مواقيت الصلاة', text: 'أوقات الصلاة اليومية مع عدّ تنازلي للصلاة القادمة.', shot: 'shots/10-prayer-times.jpg', link: '#/prayer' },
-  { id: 'f4', kind: 'card', title: 'اتجاه القبلة', text: 'بوصلة تدلّك على اتجاه الكعبة المشرفة من موقعك.', shot: 'shots/11-qibla.jpg', link: '#/qibla' },
-  { id: 'f5', kind: 'card', title: 'المسبحة الإلكترونية', text: 'عدّاد تسبيح وأهداف قابلة للتخصيص، مع تسبيح بالاهتزاز.', shot: 'shots/02-services.jpg', link: '#/tasbih' },
-  { id: 'f6', kind: 'card', title: 'موسوعة الحديث الشريف', text: 'الأربعون النووية ودواوين الحديث في مكان واحد.', shot: 'shots/14-hadith.jpg', link: '#/hadith' },
-  { id: 'f7', kind: 'card', title: 'أسماء الله الحسنى', text: '99 اسماً مع معانيها، وبحث وتلاوة متسلسلة.', shot: 'shots/15-asma-allah.jpg', link: '#/names' },
-  { id: 'f8', kind: 'card', title: 'المساعد الإسلامي الذكي', text: 'يجيب عن أسئلتك في القرآن والأحاديث والمواقيت والأذكار.', shot: 'shots/13-assistant.jpg', link: '#/assistant' },
+  { id: 'f2', kind: 'card', title: 'البحث في القرآن', text: 'بحث فوري بدون تشكيل، وانتقال مباشر مثل «البقرة 255».', shot: 'shots/19-quran-search.jpg', link: '#/search' },
+  { id: 'f3', kind: 'card', title: 'مخطط الختمة', text: 'اختر 15 أو 30 أو 60 يوماً، ويحسب التطبيق وردك اليومي.', shot: 'shots/20-khatma-planner.jpg', link: '#/khatma' },
+  { id: 'f4', kind: 'card', title: 'وضع الحفظ', text: 'كرّر الآية، واخفِ النص واكشفه، وقيّم حفظك بنفسك.', shot: 'shots/21-hifz-mode.jpg', link: '#/hifz' },
+  { id: 'f5', kind: 'card', title: 'الأذكار اليومية', text: 'أذكار الصباح والمساء والنوم، بصوت وعدّاد التسبيح.', shot: 'shots/06-adhkar-morning.jpg', link: '#/adhkar' },
+  { id: 'f6', kind: 'card', title: 'مواقيت الصلاة', text: 'أوقات الصلاة مع عدّ تنازلي للصلاة القادمة في مدينتك.', shot: 'shots/10-prayer-times.jpg', link: '#/prayer' },
+  { id: 'f7', kind: 'card', title: 'الأذان والتنبيهات', text: 'لكل صلاة وضعها: مغلق أو تنبيه أو إشعار صامت أو أذان كامل، وتختار المؤذن.', shot: 'shots/23-adhan-voices.jpg', link: '#/adhan' },
+  { id: 'f8', kind: 'card', title: 'اتجاه القبلة', text: 'بوصلة تدلّك على اتجاه الكعبة المشرفة من موقعك.', shot: 'shots/11-qibla.jpg', link: '#/qibla' },
+  { id: 'f9', kind: 'card', title: 'متابع الصلوات', text: 'سجل شخصي على جهازك فقط، بنسب الأسبوع والشهر وسلسلة الأيام.', shot: 'shots/26-prayer-tracker.jpg', link: '#/tracker' },
+  { id: 'f10', kind: 'card', title: 'المسبحة الإلكترونية', text: 'عدّاد تسبيح وأهداف قابلة للتخصيص، مع تسبيح بالاهتزاز.', shot: 'shots/02-services.jpg', link: '#/tasbih' },
+  { id: 'f11', kind: 'card', title: 'موسوعة الحديث الشريف', text: 'الأربعون النووية ودواوين الحديث في مكان واحد.', shot: 'shots/14-hadith.jpg', link: '#/hadith' },
+  { id: 'f12', kind: 'card', title: 'أسماء الله الحسنى', text: '99 اسماً مع معانيها، وبحث وتلاوة متسلسلة.', shot: 'shots/15-asma-allah.jpg', link: '#/names' },
+  { id: 'f13', kind: 'card', title: 'المساعد الإسلامي الذكي', text: 'يجيب عن أسئلتك في القرآن والأحاديث والمواقيت والأذكار.', shot: 'shots/13-assistant.jpg', link: '#/assistant' },
 ]
 
 export const STEPS: Record<TourKind, Step[]> = { download: DOWNLOAD_STEPS, features: FEATURE_STEPS }
