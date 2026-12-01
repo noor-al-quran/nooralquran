@@ -18,14 +18,14 @@ export type Step = {
 export const DOWNLOAD_STEPS: Step[] = [
   { id: 'd1', kind: 'spot', target: '[data-tour="download-btn"]', title: 'اضغط على زر التحميل', text: 'الخطوة 1: اضغط على زر تحميل التطبيق للبدء!' },
   {
-    id: 'd2', kind: 'card', illu: 'download', title: 'بدأ التحميل',
-    text: 'ممتاز! بدأ تحميل تطبيق نور القرآن على هاتفك. انتظر حتى يكتمل التحميل.',
-    note: 'الملف الذي تحمّله هو ملف تطبيق أندرويد بصيغة APK. لا نستطيع معرفة متى يكتمل التحميل من هنا، فعندما تظهر لك رسالة «File downloaded» (اكتمل التحميل) اضغط «التالي».',
+    id: 'd2', kind: 'card', illu: 'download', title: 'صفحة التحميل',
+    text: 'فُتحت لك صفحة التحميل (MediaFire) في نافذة جديدة. اضغط على زر «Download» (تحميل) الظاهر فيها، وانتظر حتى يكتمل التحميل.',
+    note: 'الملف الذي تحمّله هو ملف تطبيق أندرويد بصيغة APK، واسمه يبدأ بـ NoorAlQuran. لا نستطيع معرفة متى يكتمل التحميل من هنا، فعندما تظهر لك في المتصفح رسالة «File downloaded» (اكتمل التحميل) ارجع إلى هذه الصفحة واضغط «التالي».',
     images: [{ file: 'step-01-download-again.png', caption: 'إن كنت حمّلت الملف من قبل ستظهر هذه النافذة: اضغط «Download again» (تحميل مرة أخرى).' }],
   },
   {
     id: 'd3', kind: 'card', illu: 'folder', title: 'افتح الملف',
-    text: 'بعد اكتمال التحميل، اضغط «Open» في الرسالة التي ظهرت أعلى الشاشة. وإن اختفت الرسالة فافتح مجلد التنزيلات (Downloads) في هاتفك، وابحث عن ملف NoorAlQuran.apk واضغط عليه.',
+    text: 'بعد اكتمال التحميل، اضغط «Open» في الرسالة التي ظهرت أعلى الشاشة. وإن اختفت الرسالة فافتح مجلد التنزيلات (Downloads) في هاتفك، وابحث عن ملف NoorAlQuran_v1.21.apk واضغط عليه.',
     images: [
       { file: 'step-02-file-downloaded.png', caption: 'الطريقة 1: من رسالة «File downloaded» اضغط «Open».' },
       { file: 'step-03-downloads-list.png', caption: 'الطريقة 2: من صفحة Downloads اضغط على ملف NoorAlQuran.apk.' },
