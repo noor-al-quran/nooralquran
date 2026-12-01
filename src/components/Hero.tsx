@@ -20,7 +20,7 @@ export default function Hero() {
           <h2 className="mt-4 text-4xl font-extrabold leading-snug md:text-5xl">رفيقك اليومي في رحلتك مع <span className="gold-text">القرآن الكريم</span></h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-loose text-cream/75 lg:mx-0">تجربة إسلامية متكاملة تجمع القرآن الكريم والأذكار ومواقيت الصلاة واتجاه القبلة والمزيد، في تطبيق واحد صُمم ليكون رفيقك في يومك.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a href={APK_URL} data-tour="download-btn" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-gold to-gold-light px-8 py-3 font-bold text-emerald-deep shadow-lg transition hover:scale-105"><Download size={18} /> تحميل التطبيق</a>
+            <a href={APK_URL} data-tour="download-btn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-gold to-gold-light px-8 py-3 font-bold text-emerald-deep shadow-lg transition hover:scale-105"><Download size={18} /> تحميل التطبيق</a>
             <a href="#features" className="inline-flex items-center gap-2 rounded-full border border-gold px-8 py-3 font-bold text-gold-light transition hover:bg-gold hover:text-emerald-deep">اكتشف التطبيق <ChevronDown size={18} /></a>
             <a href="#/gallery" className="inline-flex items-center rounded-full border border-gold px-8 py-3 font-bold text-gold-light transition hover:bg-gold hover:text-emerald-deep">معرض الصور</a>
           </div>

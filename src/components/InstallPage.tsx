@@ -44,7 +44,7 @@ export default function InstallPage() {
                 </div>
                 <p className="leading-loose text-cream/85">{s.text}</p>
                 {s.kind === 'spot' && (
-                  <a href={APK_URL} className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-gold to-gold-light px-7 py-3 font-bold text-emerald-deep shadow-lg"><Download size={18} /> تحميل التطبيق</a>
+                  <a href={APK_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-gold to-gold-light px-7 py-3 font-bold text-emerald-deep shadow-lg"><Download size={18} /> تحميل التطبيق</a>
                 )}
                 {s.note && <p className="mt-3 rounded-xl border border-gold/30 bg-emerald-deep/60 p-3 text-sm leading-relaxed text-cream/80">{s.note}</p>}
                 {s.images && <div className="mt-4 space-y-4">{s.images.map(m => <Shot key={m.file} file={m.file} caption={m.caption} />)}</div>}
