@@ -25,7 +25,7 @@ export const DOWNLOAD_STEPS: Step[] = [
   },
   {
     id: 'd3', kind: 'card', illu: 'folder', title: 'افتح الملف',
-    text: 'بعد اكتمال التحميل، اضغط «Open» في الرسالة التي ظهرت أعلى الشاشة. وإن اختفت الرسالة فافتح مجلد التنزيلات (Downloads) في هاتفك، وابحث عن ملف NoorAlQuran_v1.21.apk واضغط عليه.',
+    text: 'بعد اكتمال التحميل، اضغط «Open» في الرسالة التي ظهرت أعلى الشاشة. وإن اختفت الرسالة فافتح مجلد التنزيلات (Downloads) في هاتفك، وابحث عن ملف اسمه يبدأ بـ «NoorAlQuran» وينتهي بـ «apk» واضغط عليه.',
     images: [
       { file: 'step-02-file-downloaded.png', caption: 'الطريقة 1: من رسالة «File downloaded» اضغط «Open».' },
       { file: 'step-03-downloads-list.png', caption: 'الطريقة 2: من صفحة Downloads اضغط على ملف NoorAlQuran.apk.' },
